@@ -49,13 +49,13 @@ const Languages = (): JSX.Element => {
   }, [saveLanguageChoice, back])
 
 
-  const getLanguageChoice = (languageCode: string) => <Language
-      languageCode={languageCode}
-      key={languageCode}
-      languageTitle={languageChoices[languageCode]}
-      currentLanguageCode={currentChoice}
-      onClick={handleOnClick}
-    />
+  const getLanguageChoice = (languageCode: string) => (<Language
+    languageCode={languageCode}
+    key={languageCode}
+    languageTitle={languageChoices[languageCode]}
+    currentLanguageCode={currentChoice}
+    onClick={handleOnClick}
+  />)
 
   return <div className="Page languages scrollbar">
     {Object.keys(languageChoices).map(l => getLanguageChoice(l))}
