@@ -11,11 +11,7 @@ const handleResolveBoardHints = ({ board, wordsOnBoard }: ResolveBoardHints) => 
   logger.debug('[Worker] Computed board hints', hints)
   return hints
 }
-try {
-  console.log('Worker has access to env', import.meta.env)
-} catch {
-  console.log('Worker does not has access to env')
-}
+
 onmessage = (e: MessageEvent<ToWorkerMessage>) => {
   const { info, requestType, requestId } = e.data
   const pm = (postMessage as any as (arg: any) => void)
