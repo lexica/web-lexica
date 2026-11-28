@@ -14,7 +14,6 @@ import { storage, useStorage } from '../util/storage'
 
 import './Lexicle.css'
 import { Translations } from '../translations'
-import { getAppBasePath } from '../util/url'
 
 const LocalStorage = { UseWordleWords: 'use-wordle-words' } as const
 
@@ -30,7 +29,7 @@ const ChooseGameMode = (): JSX.Element => {
   const useWordleWords = useStorage(LocalStorage.UseWordleWords, defaultUseWordleWords)
   const handleUseWordleWordList = useCallback(() => toggleUseWordleWords(defaultUseWordleWords), [defaultUseWordleWords])
 
-  const basePath = useMemo(() => `${getAppBasePath()}/lexicle${useWordleWords ? '/with-wordle-words' : ''}`, [useWordleWords])
+  const basePath = useMemo(() => `/lexicle${useWordleWords ? '/with-wordle-words' : ''}`, [useWordleWords])
   const buttonSize = ButtonFontSizing.Title
 
   return <div className='lexicle-choose-game-mode'>

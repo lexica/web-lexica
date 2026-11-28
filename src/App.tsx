@@ -23,8 +23,9 @@ import type { LanguageTitlesFn, TranslationsFn } from './translations/types'
 import Languages from './pages/Languages'
 import AndroidIntegration from './pages/AndroidIntegration'
 import GameScreen from './pages/GameScreen'
+import { getAppBasePath } from './util/url'
 
-const baseName = (["localhost", "127.0.0.1"].includes(window.location.hostname)) ? "/" : "/web-lexica"
+const baseName = getAppBasePath() === '' ? '/' : getAppBasePath()
 
 function App() {
   logger.debug('loading app...')
