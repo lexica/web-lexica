@@ -29,7 +29,7 @@ const ChooseGameMode = (): JSX.Element => {
   const useWordleWords = useStorage(LocalStorage.UseWordleWords, defaultUseWordleWords)
   const handleUseWordleWordList = useCallback(() => toggleUseWordleWords(defaultUseWordleWords), [defaultUseWordleWords])
 
-  const basePath = useMemo(() => `/lexicle/${useWordleWords ? '/with-wordle-words' : ''}`, [useWordleWords])
+  const basePath = useMemo(() => `/lexicle${useWordleWords ? '/with-wordle-words' : ''}`, [useWordleWords])
   const buttonSize = ButtonFontSizing.Title
 
   return <div className='lexicle-choose-game-mode'>

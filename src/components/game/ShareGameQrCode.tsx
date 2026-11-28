@@ -1,7 +1,7 @@
 import type { Ruleset } from '../../game/rules'
 import { getSearchString } from '../../game/url'
 import constants from '../../style/constants'
-import { getBaseUrl } from '../../util/url'
+import { getAppBaseUrl, getBaseUrl } from '../../util/url'
 import QrCode from '../QrCode'
 
 export const Platform = {
@@ -16,7 +16,7 @@ const getMultiplayerUrl = (platform: PlatformType) => {
     case Platform.Android:
       return `${getBaseUrl()}/m/`
     case Platform.Web:
-      return `${getBaseUrl()}/multiplayer`
+      return `${getAppBaseUrl()}/multiplayer`
   }
 }
 

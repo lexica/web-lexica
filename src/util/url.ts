@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react"
 import { useLocation, useNavigate } from "react-router"
+import * as R from 'ramda'
 import { getB64DelimitedURLBoard } from "../game/board/util"
 import { GameParamMap } from "../game/url"
 import type { GameURLParams } from "../game/url"
+import { fp as stringFp, removePrefix } from "./string"
 
 export const parseURLSearch = <T = any>(search: string): T => {
   const keyValuePairs = search.replace('?', '').split('&')
@@ -23,13 +25,26 @@ export type Location = {
   search: string,
 }
 
+// get the window's base URL (with port if the port is non-standard)
 export const getBaseUrl = ({ hostname, port, protocol }: Location = window.location) => {
-  const usePort = !(`${port}` === '443' || `${port}` === '80' || `${port}` === '')
-  return `${protocol}//${hostname}${usePort ? `:${port}` : ''}`
+  const noPort = (
+    port === '' || (protocol === 'https' && port === '443') || (protocol === 'http' && port === '80')
+  )
+  return `${protocol}//${hostname}${noPort ? '' : `:${port}`}`
 }
 
+// Gets the base URL. If base-path is '/', '' will be returned unless { raw: true } is passed
+export const getAppBasePath = (options: { raw: boolean } = { raw: false }) => (
+  options?.raw
+    ? import.meta.env.BASE_URL
+    : import.meta.env.BASE_URL.replace(/\/$/, '')
+)
+
+// Get the URL to web-lexica
+export const getAppBaseUrl = () => `${getBaseUrl()}${getAppBasePath()}`
+
 export const getGamePath = ({ pathname, search }: { pathname: string, search: string } = window.location) => {
-  const withoutBasepath = pathname.replace(/^\/?web-lexica/, '')
+  const withoutBasepath = removePrefix(pathname, getAppBasePath())
   return `${withoutBasepath}${search}`
 }
 
@@ -38,11 +53,13 @@ export const useGamePath = () => {
   const [gamePath, setGamePath] = useState(getGamePath(location))
 
   useEffect(() => {
-    const newPath = getGamePath(location)
-    if (newPath === gamePath) return
+    setGamePath(prev => {
+      const newPath = getGamePath(location)
+      if (newPath === prev) return prev
 
-    setGamePath(newPath)
-  }, [setGamePath, location, gamePath])
+      return newPath
+    })
+  }, [setGamePath, location])
 
   return gamePath
 }
@@ -63,13 +80,19 @@ export const useSafeNavigateBack = () => {
   }, [navigate])
 }
 
-const basePathRegex = /^(?:\/?web-lexica)?/
+const stripBasepathFromPath = (path: string) => {
+  const removeFirstSlash: (p: string) => string = stringFp.removePrefix('/')
+  const removeTrailingSlash: (p: string) => string = stringFp.removeSuffix('/')
+  const removeSlashes = R.pipe(removeFirstSlash, removeTrailingSlash)
+  const slashlessBasePath = removeSlashes(getAppBasePath())
 
-// Careful, check the tests before using this.
-const stripBasepathFromPath = (path: string) => path
-  .replace(basePathRegex, '')
-  .replace(/^\//, '')
-  .replace(/\/$/, '')
+  const sbp = R.pipe(
+    removeFirstSlash,
+    stringFp.removePrefix(slashlessBasePath),
+    removeSlashes,
+  )
+  return sbp(path)
+}
 
 /**
  * Validates a game url, will return false if it doesn't match
@@ -106,6 +129,5 @@ export const isValidGamePath = (gamePath: string) => {
 }
 
 export const __test = {
-  basePathRegex,
-  stripBasepathFromPath
+  stripBasepathFromPath 
 }

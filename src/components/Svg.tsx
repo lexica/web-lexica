@@ -20,9 +20,6 @@ export type CustomizableProps = {
 }
 
 const Customizable = ({ svg, props, style }: CustomizableProps): JSX.Element => {
-  // The typescript types are wrong for this component.
-  // the svgs imported by webpack are not (at least in development) functional components
-  // but rather of type react.forward_ref
   const { fontSize } = useConstants()
   const defaults: Omit<SvgProps, 'title'> = {
     width: fontSize,

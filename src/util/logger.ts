@@ -25,13 +25,7 @@ const getCallingFunction = () => {
 }
 
 const isDebug = (() => {
-  try {
-    return ["localhost", "127.0.0.1"].includes(window?.location?.hostname)
-  } catch (_) {
-    // we're in a web worker.
-    return true
-  }
-
+  return import.meta.env.DEV
 })()
 
 export const logger = {

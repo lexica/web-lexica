@@ -3,13 +3,14 @@ import { useCallback, useContext, useMemo } from 'react'
 
 import { storage, useStorage } from './storage'
 import { Translations } from '../translations'
+import { getAppBasePath } from './url'
 
 export const LocalStorage = {
     Language: 'i18nextLng'
 } as const
 
 export const getLanguageChoices = (): Promise<{ [languageCode: string]: string }> => {
-    return axios.get('/web-lexica/available-locales.json').then(({ data }) => data)
+    return axios.get(`${getAppBasePath()}/available-locales.json`).then(({ data }) => data)
 }
 
 // @ts-ignore

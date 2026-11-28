@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 import { useLocation } from "react-router"
-import { parseURLSearch } from "../../util/url"
+import { getAppBaseUrl, parseURLSearch } from "../../util/url"
 import { getB64DelimitedURLBoard } from "../board/util"
 
 const UrlParam = {
@@ -44,15 +44,10 @@ export const useEncodedBoard = (gameConfig: { encodedBoard: string }) => {
   return useMemo(() => getB64DelimitedURLBoard({ board: gameConfig.encodedBoard, delimiter: ',' }), [gameConfig])
 }
 
-
-export type GetGameUrlParameters = GameConfig & {
-  host: string
-}
-
-export const getGameUrl = ({ wordIndex, wordOfTheDay, encodedBoard, language, useWordleWords, host }: GetGameUrlParameters) => {
+export const getGameUrl = ({ wordIndex, wordOfTheDay, encodedBoard, language, useWordleWords }: GameConfig) => {
   const gameTypeSegment = wordOfTheDay ? '/word-of-the-day' : '/random'
   const wordleSegment = useWordleWords ? '/with-wordle-words' : ''
-  const url = `${host}/web-lexica/lexicle/shared${wordleSegment}${gameTypeSegment}`
+  const url = `${getAppBaseUrl()}/lexicle/shared${wordleSegment}${gameTypeSegment}`
   const params: UrlParamMap = {
     [UrlParam.Board]: encodedBoard,
     [UrlParam.Language]: language,

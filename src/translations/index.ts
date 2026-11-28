@@ -5,8 +5,7 @@ import { initReactI18next } from 'react-i18next';
 import type { TranslationsFn, LanguageTitlesFn } from './types'
 import { createContext } from 'react';
 import { logger } from '../util/logger';
-
-const basePath = ["localhost", "127.0.0.1"].includes(window.location.hostname) ? "" : "/web-lexica"
+import { getAppBasePath } from '../util/url';
 
 i18n
   .use(Backend)
@@ -21,7 +20,7 @@ i18n
     },
 
     backend: {
-      loadPath: `${basePath}/locales/{{lng}}/{{ns}}.json`
+      loadPath: `${getAppBasePath()}/locales/{{lng}}/{{ns}}.json`
     },
     detection: {
       order: ['localStorage', 'navigator'],

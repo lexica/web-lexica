@@ -16,7 +16,6 @@ import { Board } from '../../../game/board/hooks'
 import { useLocation } from 'react-router'
 import { Language } from '../../../game/language'
 import { makeClasses } from '../../../util/classes'
-import { getBaseUrl } from '../../../util/url'
 import { Translations } from '../../../translations'
 
 const correctnessMap: { [C in LetterCorrectnessType]: string } = {
@@ -52,7 +51,6 @@ const useShareLink = (wordOfTheDay: boolean) => {
       wordIndex,
       wordOfTheDay,
       useWordleWords,
-      host: getBaseUrl(),
       language: language.metadata.locale
     })
   }, [score, dictionary, board, language, location, wordOfTheDay])
