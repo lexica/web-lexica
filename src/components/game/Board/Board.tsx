@@ -43,13 +43,20 @@ const Letter: React.FC<LetterProps> = ({
 
   const letterScores = useContext(LetterScores)
   const letterHints = useContext(LetterHints)
+  const hintCount = letterHints[`${boardRow}-${boardColumn}`]
 
-  const classes = makeClasses('spacer', { condition: visited, name: 'visited' }, feedbackClasses)
 
   const dispatchMoveEvent = () => guessDispatch({ type: GuessAction.EnterLetter, info: { row: boardRow, column: boardColumn } })
 
   const showScore = scoreType === ScoreType.Letters || undefined
   const showNumberHints = hints.includes(HintTypeMap.Number)
+
+  const classes = makeClasses(
+    'spacer',
+    { condition: visited, name: 'visited' },
+    { condition: hintCount === 0 && showNumberHints, name: 'no-words' },
+    feedbackClasses,
+  )
 
   return <div
     className={classes}
@@ -63,7 +70,7 @@ const Letter: React.FC<LetterProps> = ({
       <div className="letter">{letter.toUpperCase()}</div>
     </div>
     {showScore && <div className="board-letter-score">{getLetterScore(letter, letterScores)}</div>}
-    {showNumberHints ? <div className="board-letter-hints">{letterHints[`${boardRow}-${boardColumn}`]}</div> : ''}
+    {showNumberHints ? <div className="board-letter-hints">{hintCount}</div> : ''}
   </div>
 }
 
