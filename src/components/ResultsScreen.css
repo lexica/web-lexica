@@ -54,6 +54,7 @@
   .results-main-container>div:first-child {
     margin-right: auto;
   }
+
   .results-main-container>div:last-child {
     margin-left: auto;
   }
@@ -80,27 +81,32 @@
   }
 }
 
-@media screen and (orientation: portrait) { 
+@media screen and (orientation: portrait) {
   .results-list-selector {
     display: flex;
     flex-direction: row;
     visibility: initial;
   }
+
   .results-found-words {
     width: 100%;
   }
+
   .results-missed-words {
     width: 100%;
   }
+
   .titles>div {
     width: 100%;
     margin: auto;
     text-align: center;
   }
+
   .titles>.disabled {
     visibility: hidden;
     display: none;
   }
+
   .results-main-container>div.disabled {
     visibility: hidden;
     display: none;
