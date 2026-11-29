@@ -22,11 +22,13 @@
     margin-bottom: 0;
     opacity: 1;
   }
+
   to {
     margin-bottom: var(--font-size);
     opacity: 0.2;
   }
 }
+
 .section:first-child {
   margin-right: auto;
   margin-left: 5px;

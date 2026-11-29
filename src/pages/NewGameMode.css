@@ -82,6 +82,7 @@
   flex-direction: column;
   align-items: flex-start;
 }
+
 .new-game-mode-time-limit-text-input::-webkit-outer-spin-button,
 .new-game-mode-time-limit-text-input::-webkit-inner-spin-button {
   display: none;
@@ -92,6 +93,7 @@
 .new-game-mode-time-limit-text-input[type="number"] {
   -moz-appearance: textfield;
 }
+
 .new-game-mode-time-limit-text-input {
   height: fit-content;
   line-height: normal;
@@ -176,6 +178,7 @@
   margin-inline-start: min(0.25vw, 0.25vh);
   margin-inline-end: min(1vw, 1vh);
 }
+
 .new-game-mode-time-attack-options>div:first-child {
   margin-inline-start: min(2vw, 2vh);
 }
@@ -191,4 +194,3 @@
   display: flex;
   flex-direction: row;
 }
-

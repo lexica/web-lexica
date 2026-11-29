@@ -16,9 +16,7 @@
   border-right: 1px solid gray;
 }
 
-.game-horizontal-container>
-  .left-pane>
-    .board-holder,
+.game-horizontal-container>.left-pane>.board-holder,
 .game-vertical-container>.board-holder {
   margin-left: auto;
   margin-right: auto;
@@ -33,9 +31,7 @@
   padding: .5em;
 }
 
-.game-horizontal-container>
-  .right-pane>
-    .list-titles-holder {
+.game-horizontal-container>.right-pane>.list-titles-holder {
   border-top: 1px solid gray;
   border-bottom: 1px solid gray;
   padding-top: .7em;
@@ -45,53 +41,33 @@
   font-weight: bolder;
 }
 
-.game-horizontal-container>
-  .right-pane>
-    .list-titles-holder>
-      div {
+.game-horizontal-container>.right-pane>.list-titles-holder>div {
   width: fit-content;
 }
 
-.game-horizontal-container>
-  .right-pane>
-    .list-titles-holder>
-      div:first-child {
+.game-horizontal-container>.right-pane>.list-titles-holder>div:first-child {
   margin-right: auto;
 }
 
-.game-horizontal-container>
-  .right-pane>
-    .list-titles-holder>
-      div:last-child {
+.game-horizontal-container>.right-pane>.list-titles-holder>div:last-child {
   margin-left: auto;
   width: 33%;
 }
 
-.game-horizontal-container>
-  .right-pane>
-    .lists-holder {
+.game-horizontal-container>.right-pane>.lists-holder {
   display: flex;
   flex-direction: row;
 }
 
-.game-horizontal-container>
-  .right-pane>
-    .lists-holder>
-      .found-words-holder {
+.game-horizontal-container>.right-pane>.lists-holder>.found-words-holder {
   min-width: 33%;
 }
 
-.game-horizontal-container>
-  .right-pane>
-    .lists-holder>
-      div:first-child {
+.game-horizontal-container>.right-pane>.lists-holder>div:first-child {
   margin-right: auto;
 }
 
-.game-horizontal-container>
-  .right-pane>
-    .lists-holder>
-      div:last-child {
+.game-horizontal-container>.right-pane>.lists-holder>div:last-child {
   margin-left: auto;
 }
 

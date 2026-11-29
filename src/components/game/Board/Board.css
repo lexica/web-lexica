@@ -44,6 +44,7 @@
   box-sizing: border-box;
   z-index: 1;
 }
+
 .letter {
   width: fit-content;
   height: fit-content;
@@ -54,6 +55,7 @@
   bottom: 0;
   right: 0;
 }
+
 .board-letter-hints {
   position: absolute;
   bottom: 0;
@@ -114,24 +116,28 @@
 }
 
 @media screen and (orientation: portrait) {
+
   .spacer:first-child:nth-last-child(6),
-  .spacer:first-child:nth-last-child(6) ~ .spacer {
+  .spacer:first-child:nth-last-child(6)~.spacer {
     height: var(--vertical-6-spacer-size);
     width: var(--vertical-6-spacer-size);
   }
+
   .spacer:first-child:nth-last-child(6)>.activator,
-  .spacer:first-child:nth-last-child(6) ~ .spacer>.activator {
+  .spacer:first-child:nth-last-child(6)~.spacer>.activator {
     height: var(--vertical-6-activator-size);
     width: var(--vertical-6-activator-size);
   }
+
   .spacer:first-child:nth-last-child(6)>.activator>.letter,
-  .spacer:first-child:nth-last-child(6) ~ .spacer>.activator>.letter {
+  .spacer:first-child:nth-last-child(6)~.spacer>.activator>.letter {
     font-size: var(--vertical-6-font-size);
   }
+
   .spacer:first-child:nth-last-child(6)>.board-letter-hints,
-  .spacer:first-child:nth-last-child(6) ~ .spacer>.board-letter-hints,
+  .spacer:first-child:nth-last-child(6)~.spacer>.board-letter-hints,
   .spacer:first-child:nth-last-child(6)>.board-letter-score,
-  .spacer:first-child:nth-last-child(6) ~ .spacer>.board-letter-score {
+  .spacer:first-child:nth-last-child(6)~.spacer>.board-letter-score {
     --size: calc((var(--vertical-6-spacer-size) - var(--vertical-6-activator-size)) * .6);
     font-size: calc(var(--size) * .8);
     width: var(--size);
@@ -139,23 +145,26 @@
   }
 
   .spacer:first-child:nth-last-child(5),
-  .spacer:first-child:nth-last-child(5) ~ .spacer {
+  .spacer:first-child:nth-last-child(5)~.spacer {
     height: var(--vertical-5-spacer-size);
     width: var(--vertical-5-spacer-size);
   }
+
   .spacer:first-child:nth-last-child(5)>.activator,
-  .spacer:first-child:nth-last-child(5) ~ .spacer>.activator {
+  .spacer:first-child:nth-last-child(5)~.spacer>.activator {
     height: var(--vertical-5-activator-size);
     width: var(--vertical-5-activator-size);
   }
+
   .spacer:first-child:nth-last-child(5)>.activator>.letter,
-  .spacer:first-child:nth-last-child(5) ~ .spacer>.activator>.letter {
+  .spacer:first-child:nth-last-child(5)~.spacer>.activator>.letter {
     font-size: var(--vertical-5-font-size);
   }
+
   .spacer:first-child:nth-last-child(5)>.board-letter-hints,
-  .spacer:first-child:nth-last-child(5) ~ .spacer>.board-letter-hints,
+  .spacer:first-child:nth-last-child(5)~.spacer>.board-letter-hints,
   .spacer:first-child:nth-last-child(5)>.board-letter-score,
-  .spacer:first-child:nth-last-child(5) ~ .spacer>.board-letter-score {
+  .spacer:first-child:nth-last-child(5)~.spacer>.board-letter-score {
     --size: calc((var(--vertical-5-spacer-size) - var(--vertical-5-activator-size)) * .6);
     font-size: calc(var(--size) * .8);
     width: var(--size);
@@ -163,24 +172,26 @@
   }
 
   .spacer:first-child:nth-last-child(4),
-  .spacer:first-child:nth-last-child(4) ~ .spacer {
+  .spacer:first-child:nth-last-child(4)~.spacer {
     height: var(--vertical-4-spacer-size);
     width: var(--vertical-4-spacer-size);
   }
+
   .spacer:first-child:nth-last-child(4)>.activator,
-  .spacer:first-child:nth-last-child(4) ~ .spacer>.activator {
+  .spacer:first-child:nth-last-child(4)~.spacer>.activator {
     height: var(--vertical-4-activator-size);
     width: var(--vertical-4-activator-size);
   }
+
   .spacer:first-child:nth-last-child(4)>.activator>.letter,
-  .spacer:first-child:nth-last-child(4) ~ .spacer>.activator>.letter {
+  .spacer:first-child:nth-last-child(4)~.spacer>.activator>.letter {
     font-size: var(--vertical-4-font-size);
   }
 
   .spacer:first-child:nth-last-child(4)>.board-letter-hints,
-  .spacer:first-child:nth-last-child(4) ~ .spacer>.board-letter-hints,
+  .spacer:first-child:nth-last-child(4)~.spacer>.board-letter-hints,
   .spacer:first-child:nth-last-child(4)>.board-letter-score,
-  .spacer:first-child:nth-last-child(4) ~ .spacer>.board-letter-score {
+  .spacer:first-child:nth-last-child(4)~.spacer>.board-letter-score {
     --size: calc((var(--vertical-4-spacer-size) - var(--vertical-4-activator-size)) * .6);
     font-size: calc(var(--size) * .9);
     width: var(--size);
@@ -189,24 +200,28 @@
 }
 
 @media screen and (orientation: landscape) {
+
   .spacer:first-child:nth-last-child(6),
-  .spacer:first-child:nth-last-child(6) ~ .spacer {
+  .spacer:first-child:nth-last-child(6)~.spacer {
     height: var(--horizontal-6-spacer-size);
     width: var(--horizontal-6-spacer-size);
   }
+
   .spacer:first-child:nth-last-child(6)>.activator,
-  .spacer:first-child:nth-last-child(6) ~ .spacer>.activator {
+  .spacer:first-child:nth-last-child(6)~.spacer>.activator {
     height: var(--horizontal-6-activator-size);
     width: var(--horizontal-6-activator-size);
   }
+
   .spacer:first-child:nth-last-child(6)>.activator>.letter,
-  .spacer:first-child:nth-last-child(6) ~ .spacer>.activator>.letter {
+  .spacer:first-child:nth-last-child(6)~.spacer>.activator>.letter {
     font-size: var(--horizontal-6-font-size);
   }
+
   .spacer:first-child:nth-last-child(6)>.board-letter-hints,
-  .spacer:first-child:nth-last-child(6) ~ .spacer>.board-letter-hints,
+  .spacer:first-child:nth-last-child(6)~.spacer>.board-letter-hints,
   .spacer:first-child:nth-last-child(6)>.board-letter-score,
-  .spacer:first-child:nth-last-child(6) ~ .spacer>.board-letter-score {
+  .spacer:first-child:nth-last-child(6)~.spacer>.board-letter-score {
     --size: calc((var(--horizontal-6-spacer-size) - var(--horizontal-6-activator-size)) * .6);
     font-size: calc(var(--size) * .8);
     width: var(--size);
@@ -214,23 +229,26 @@
   }
 
   .spacer:first-child:nth-last-child(5),
-  .spacer:first-child:nth-last-child(5) ~ .spacer {
+  .spacer:first-child:nth-last-child(5)~.spacer {
     height: var(--horizontal-5-spacer-size);
     width: var(--horizontal-5-spacer-size);
   }
+
   .spacer:first-child:nth-last-child(5)>.activator,
-  .spacer:first-child:nth-last-child(5) ~ .spacer>.activator {
+  .spacer:first-child:nth-last-child(5)~.spacer>.activator {
     height: var(--horizontal-5-activator-size);
     width: var(--horizontal-5-activator-size);
   }
+
   .spacer:first-child:nth-last-child(5)>.activator>.letter,
-  .spacer:first-child:nth-last-child(5) ~ .spacer>.activator>.letter {
+  .spacer:first-child:nth-last-child(5)~.spacer>.activator>.letter {
     font-size: var(--horizontal-5-font-size);
   }
+
   .spacer:first-child:nth-last-child(5)>.board-letter-hints,
-  .spacer:first-child:nth-last-child(5) ~ .spacer>.board-letter-hints,
+  .spacer:first-child:nth-last-child(5)~.spacer>.board-letter-hints,
   .spacer:first-child:nth-last-child(5)>.board-letter-score,
-  .spacer:first-child:nth-last-child(5) ~ .spacer>.board-letter-score {
+  .spacer:first-child:nth-last-child(5)~.spacer>.board-letter-score {
     --size: calc((var(--horizontal-5-spacer-size) - var(--horizontal-5-activator-size)) * .6);
     font-size: calc(var(--size) * .8);
     width: var(--size);
@@ -238,23 +256,26 @@
   }
 
   .spacer:first-child:nth-last-child(4),
-  .spacer:first-child:nth-last-child(4) ~ .spacer {
+  .spacer:first-child:nth-last-child(4)~.spacer {
     height: var(--horizontal-4-spacer-size);
     width: var(--horizontal-4-spacer-size);
   }
+
   .spacer:first-child:nth-last-child(4)>.activator,
-  .spacer:first-child:nth-last-child(4) ~ .spacer>.activator {
+  .spacer:first-child:nth-last-child(4)~.spacer>.activator {
     height: var(--horizontal-4-activator-size);
     width: var(--horizontal-4-activator-size);
   }
+
   .spacer:first-child:nth-last-child(4)>.activator>.letter,
-  .spacer:first-child:nth-last-child(4) ~ .spacer>.activator>.letter {
+  .spacer:first-child:nth-last-child(4)~.spacer>.activator>.letter {
     font-size: var(--horizontal-4-font-size);
   }
+
   .spacer:first-child:nth-last-child(4)>.board-letter-hints,
-  .spacer:first-child:nth-last-child(4) ~ .spacer>.board-letter-hints,
+  .spacer:first-child:nth-last-child(4)~.spacer>.board-letter-hints,
   .spacer:first-child:nth-last-child(4)>.board-letter-score,
-  .spacer:first-child:nth-last-child(4) ~ .spacer>.board-letter-score {
+  .spacer:first-child:nth-last-child(4)~.spacer>.board-letter-score {
     --size: calc((var(--horizontal-4-spacer-size) - var(--horizontal-4-activator-size)) * .6);
     font-size: calc(var(--size) * .9);
     width: var(--size);
@@ -281,9 +302,11 @@
   from {
     background-color: var(--color-accent);
   }
+
   50% {
     background-color: var(--color-red);
   }
+
   to {
     background-color: inherit;
   }
@@ -298,9 +321,11 @@
   from {
     background-color: var(--color-accent);
   }
+
   50% {
     background-color: var(--color-yellow);
   }
+
   to {
     background-color: inherit;
   }
@@ -315,9 +340,11 @@
   from {
     background-color: var(--color-accent);
   }
+
   50% {
     background-color: var(--color-green);
   }
+
   to {
     background-color: inherit;
   }

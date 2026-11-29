@@ -39,6 +39,7 @@
   .lexicle-results {
     flex-direction: column;
   }
+
   .lexicle-results-board-container {
     margin-top: 1vh;
   }
@@ -48,13 +49,16 @@
   .lexicle-results {
     flex-direction: row;
   }
+
   .lexicle-results>div {
     margin: 1vw;
   }
+
   .lexicle-results-landscape-container {
     display: flex;
     flex-direction: column;
   }
+
   /* .lexicle-results-share-button {
   } */
 }
@@ -63,12 +67,15 @@
   from {
     color: var(--color-background-dark);
   }
+
   25% {
     color: var(--color-content-dark);
   }
-  75%{
+
+  75% {
     color: var(--color-content-dark);
   }
+
   to {
     color: var(--color-background-dark);
   }
@@ -78,18 +85,22 @@
   from {
     background-color: var(--color-accent);
   }
+
   25% {
     background-color: var(--color-green);
   }
-  75%{
+
+  75% {
     background-color: var(--color-green);
   }
+
   to {
     background-color: var(--color-accent);
   }
 }
 
-.lexicle-results-share-button.share-link-clicked, .lexicle-results-share-button.share-score-clicked {
+.lexicle-results-share-button.share-link-clicked,
+.lexicle-results-share-button.share-score-clicked {
   animation-duration: 1000ms;
   animation-name: click-flash;
 }
@@ -99,7 +110,8 @@
   margin: 0.5vh;
 }
 
-.lexicle-results-share-confirmation.share-link-clicked, .lexicle-results-share-confirmation.share-score-clicked {
+.lexicle-results-share-confirmation.share-link-clicked,
+.lexicle-results-share-confirmation.share-score-clicked {
   animation-duration: 1000ms;
   animation-name: click-confirmation-flash;
 }

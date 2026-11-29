@@ -40,6 +40,7 @@
     border-color: var(--color-accent);
     transition: border-color 0.1s ease-in;
   }
+
   /* .scrollbar::-webkit-scrollbar,
   .scrollbar::-webkit-scrollbar-thumb,
   .scrollbar::-webkit-scrollbar-corner { */

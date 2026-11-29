@@ -1,7 +1,8 @@
 @import "../style/constants.css";
 
 /* Universal styling */
-.button-component, .button-component>a {
+.button-component,
+.button-component>a {
   box-sizing: border-box;
   cursor: pointer;
   width: 100%;
@@ -19,7 +20,8 @@
 }
 
 /* Universal disabled */
-.button-component.button-component-disabled, .button-component.button-component-disabled>a {
+.button-component.button-component-disabled,
+.button-component.button-component-disabled>a {
   cursor: not-allowed;
 }
 
@@ -28,10 +30,12 @@
   color: var(--color-background-light);
   background-color: var(--color-accent);
 }
+
 .button-component-standard {
   color: var(--color-content-dark);
   background-color: var(--color-background-dark-alt);
 }
+
 .button-component-alternative-standard {
   color: var(--color-content-dark);
   background-color: var(--color-background-dark);
@@ -42,10 +46,12 @@
   color: var(--color-content-low-contrast-dark);
   background-color: var(--color-content-dark);
 }
+
 .button-component-standard.button-component-disabled {
   color: var(--color-content-low-contrast-dark);
   background-color: var(--color-background-dark-alt);
 }
+
 .button-component-alternative-standard.button-component-disabled {
   color: var(--color-content-low-contrast-dark);
   background-color: var(--color-background-dark);
@@ -63,19 +69,27 @@
 .button-component-font-size-normal {
   padding: var(--padding-normal)
 }
-.button-with-svg-centered.button-component-font-size-normal>.svg-div, .button-with-svg-centered.button-component-font-size-normal>a>.svg-div {
+
+.button-with-svg-centered.button-component-font-size-normal>.svg-div,
+.button-with-svg-centered.button-component-font-size-normal>a>.svg-div {
   margin-inline-end: calc(2 * var(--padding-normal));
 }
+
 .button-component-font-size-title {
   padding: var(--padding-title)
 }
-.button-with-svg-centered.button-component-font-size-title>.svg-div, .button-with-svg-centered.button-component-font-size-title>a>.svg-div {
+
+.button-with-svg-centered.button-component-font-size-title>.svg-div,
+.button-with-svg-centered.button-component-font-size-title>a>.svg-div {
   margin-inline-end: calc(2 * var(--padding-title));
 }
+
 .button-component-font-size-subscript {
   padding: var(--padding-subscript)
 }
-.button-with-svg-centered.button-component-font-size-subscript>.svg-div, .button-with-svg-centered.button-component-font-size-subscript>a>.svg-div {
+
+.button-with-svg-centered.button-component-font-size-subscript>.svg-div,
+.button-with-svg-centered.button-component-font-size-subscript>a>.svg-div {
   margin-inline-end: calc(2 * var(--padding-subscript));
 }
 
@@ -88,9 +102,11 @@
 .button-component-font-size-normal {
   font-size: var(--font-size);
 }
+
 .button-component-font-size-title {
   font-size: var(--font-size-title);
 }
+
 .button-component-font-size-subscript {
   font-size: var(--font-size-subscript);
 }
