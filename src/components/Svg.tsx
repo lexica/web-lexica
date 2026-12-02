@@ -43,6 +43,18 @@ const Customizable = ({ svg, props, style }: CustomizableProps): JSX.Element => 
   />
 }
 
+const CSS = ({ svg, title }: { svg: string, title?: string }) => {
+  return <div
+    style={{
+      maskImage: `url("${svg}")`,
+      maskRepeat: 'no-repeat',
+      maskSize: "cover"
+    }}
+    aria-label={title ?? ''}
+    className="svg-div-css"
+  />
+}
+
 export type StandardProps = {
   svg: string,
   title: string
@@ -52,7 +64,12 @@ const Standard = ({ svg, title }: StandardProps) => <Customizable svg={svg} prop
 
 const Svg = {
   Customizable,
-  Standard
+  Standard,
+  /**
+  * Svg that is explicitly un-styled by default. Is given the css class name `svg-div-css`. It inlines everything that makes a div-based SVG work, but otherwise leaves it up to you to do the rest.
+  * `width`, `height` and `background-color` should be set by the users of this component
+  */
+  CSS,
 }
 
 export default Svg

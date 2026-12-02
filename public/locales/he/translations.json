@@ -53,7 +53,8 @@
     },
     "results": {
       "missedWords": "מילים חסרות",
-      "foundWords": "$t(general.foundWords)"
+      "foundWords": "$t(general.foundWords)",
+      "viewWord": "<u>תצוגה</u>"
     }
   },
   "scoreDetails": {

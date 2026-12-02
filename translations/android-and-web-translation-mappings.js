@@ -153,6 +153,10 @@ export const translationsFromWebToAndroid = {
       missedWords: {
         tag: 'string',
         name: 'missed_words'
+      },
+      viewWord: {
+        tag: 'string',
+        name: 'view_word',
       }
     }
   },

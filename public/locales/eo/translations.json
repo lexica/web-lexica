@@ -59,7 +59,8 @@
     },
     "results": {
       "missedWords": "Ne Trovitaj Vortoj",
-      "foundWords": "$t(general.foundWords)"
+      "foundWords": "$t(general.foundWords)",
+      "viewWord": "<u>Vidi</u>"
     }
   },
   "scoreDetails": {

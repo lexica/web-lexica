@@ -121,7 +121,8 @@
     },
     "results": {
       "foundWords": "$t(general.foundWords)",
-      "missedWords": "Missed Words"
+      "missedWords": "Missed Words",
+      "viewWord": "View"
     }
   },
   "lexicleGameScreens": {

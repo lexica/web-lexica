@@ -121,7 +121,8 @@
         },
         "results": {
             "missedWords": "Leidmata sõnad",
-            "foundWords": "$t(general.foundWords)"
+            "foundWords": "$t(general.foundWords)",
+            "viewWord": "<u>Näita</u>"
         }
     },
     "scoreDetails": {
