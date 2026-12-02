@@ -1,6 +1,7 @@
 import { useCallback, useContext, useMemo, useState } from 'react'
 import CheckCircle from '@material-design-icons/svg/round/check_circle.svg'
 import HighlightOff from '@material-design-icons/svg/round/highlight_off.svg'
+import RotateRight from '@material-design-icons/svg/round/rotate_right.svg'
 
 import { LetterScores, orderByWordScore } from "../game"
 import ScoredWordList from './game/ScoredWordList'
@@ -15,9 +16,10 @@ import { Translations } from '../translations'
 import { Guess } from '../game/guess'
 import StaticBoard from './StaticBoard'
 import { Hints, type HintState } from '../game/dictionary'
-import type { Board, Coordinates } from '../game/board/types'
+import { Direction, Directions, type Board, type Coordinates, type DirectionT } from '../game/board/types'
 import { deepCopyBoard } from '../game/board/util'
 import { logger } from '../util/logger'
+import { Language } from '../game/language'
 
 const Lists = {
   FoundWords:'found',
@@ -65,11 +67,20 @@ function getBoardWithHighlight(board: Board, examples: HintState['examples'], wo
 
 const Results: React.FC = () => {
   const { foundWords, remainingWords } = useContext(ScoreContext)
+  const { metadata } = useContext(Language)
   const { translationsFn } = useContext(Translations)
   const letterScores = useContext(LetterScores)
   const guessState = useContext(Guess)
   const hintState = useContext(Hints)
   const [[highlightedWord, highlightedIndex], setHighlightedWord] = useState<[string, number]>(['', -1])
+  const [missedWordsRotation, setMissedWordsRotation] = useState<DirectionT>(Direction.North)
+  const handleRotateMissedWordsBoard = useCallback(() => {
+    setMissedWordsRotation(prev => {
+      const maybeIdx = Directions.indexOf(prev)
+      const index = maybeIdx < 0 ? 0 : maybeIdx
+      return Directions[(index + 1) % Directions.length]
+    })
+  }, [setMissedWordsRotation])
 
   const unhighlightedBoard = useMemo(() => {
     const toReturn = deepCopyBoard(guessState.board)
@@ -113,12 +124,22 @@ const Results: React.FC = () => {
       <div className={foundWordsClass}>
         <ScoredWordList {...{
           scoredWords: orderedFoundWords,
-          scoreType
+          scoreType,
+          definitionUrl: metadata.definitionUrl
         }}/>
       </div>
       <div className={missedWordsClass}>
-        <div className="results-missed-words-board-holder">
-          <StaticBoard board={highlightedBoard} enableHighlights fontSize='normal' />
+        <div className="results-missed-words-board-and-board-options">
+          <div className="results-missed-words-board-holder">
+            <StaticBoard board={highlightedBoard} enableHighlights fontSize='normal' rotation={missedWordsRotation} />
+          </div>
+          <div className="results-missed-words-board-options">
+            <Button
+              prompt={translationsFn('lexicaGameScreens.inGame.rotateBoard')}
+              svg={RotateRight}
+              onClick={handleRotateMissedWordsBoard}
+            />
+          </div>
         </div>
         <ScoredWordList {...{
           scoredWords: orderedMissedWords,
@@ -130,6 +151,7 @@ const Results: React.FC = () => {
             return [word, idx]
           }),
           highlightedIndex,
+          definitionUrl: metadata.definitionUrl
         }}/>
       </div>
     </div>

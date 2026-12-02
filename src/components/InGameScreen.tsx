@@ -18,7 +18,7 @@ import { usePauseGameOnHidden } from '../game/pause-game'
 import { useSaveGame } from '../game/save-game'
 import { Timer } from '../game/timer'
 import { ConfirmationEffect, useConfirmationEffect } from './game/Board/hooks'
-import { Direction, Directions, type DirectionT } from './game/Board/types'
+import { Direction, Directions, type DirectionT } from '../game/board/types'
 
 import './InGameScreen.css'
 
