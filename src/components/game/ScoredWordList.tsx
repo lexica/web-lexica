@@ -22,7 +22,7 @@ const ScoredWord = ({ word, handleHighlight, index, isHighlighted, score }: { wo
     className={classes}
     onClick={() => { if (canHighlight) { handleHighlight(word, index) } }}
     >
-    <div className="scored-words-word">{word}</div>
+    <div className="scored-words-word">{word.toUpperCase()}</div>
     <MaybeRender maybeRender={canHighlight} >
       <div className="scored-words-view-word-hint">
         <Svg.CSS
