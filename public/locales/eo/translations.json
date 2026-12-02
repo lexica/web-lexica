@@ -60,7 +60,7 @@
     "results": {
       "missedWords": "Ne Trovitaj Vortoj",
       "foundWords": "$t(general.foundWords)",
-      "viewWord": "<u>Vidi</u>"
+      "viewWord": "Vidi"
     }
   },
   "scoreDetails": {

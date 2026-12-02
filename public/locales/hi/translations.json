@@ -52,7 +52,7 @@
     "results": {
       "missedWords": "छूटे हुए शब्द",
       "foundWords": "$t(general.foundWords)",
-      "viewWord": "<u>दर्शन </u>"
+      "viewWord": "दर्शन "
     }
   },
   "scoreDetails": {

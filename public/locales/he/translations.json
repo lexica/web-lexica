@@ -54,7 +54,7 @@
     "results": {
       "missedWords": "מילים חסרות",
       "foundWords": "$t(general.foundWords)",
-      "viewWord": "<u>תצוגה</u>"
+      "viewWord": "תצוגה"
     }
   },
   "scoreDetails": {

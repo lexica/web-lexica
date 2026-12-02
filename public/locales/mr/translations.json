@@ -43,7 +43,7 @@
     "results": {
       "missedWords": "सुटलेले शब्द",
       "foundWords": "$t(general.foundWords)",
-      "viewWord": "<u>बघा</u>"
+      "viewWord": "बघा"
     }
   },
   "scoreDetails": {
