@@ -15,7 +15,8 @@ import type { GuessActionType } from '../../../game/guess'
 import { makeClasses } from '../../../util/classes'
 import type { WithChildren } from '../../../util/types'
 import { LetterHints } from '../../../game/letterHints'
-import { Direction, Directions, type DirectionT } from './types'
+import { Direction, type DirectionT } from '../../../game/board/types'
+import { getRotatedCoords as getRotatedCoordsFull } from '../../../game/board/util'
 
 type LetterProps = {
   displayRow: number,
@@ -105,20 +106,7 @@ export const Board = (props: BoardProps): React.JSX.Element => {
   const boardWidth = board.width
 
   const getRotatedCoords = useCallback((row: number, column: number, unRotate: boolean = false) => {
-    const reflect = Directions[(Directions.indexOf(rotation) + 2) % Directions.length]
-    const directionsToReflect: DirectionT[] = [Direction.East, Direction.West]
-    const realRotation = unRotate && directionsToReflect.includes(rotation) ? reflect : rotation
-    const [mirrorRow, mirrorColumn] = [boardWidth - 1 - row, boardWidth - 1 - column]
-    switch (realRotation) {
-      case Direction.North:
-        return [row, column]
-      case Direction.East:
-        return [mirrorColumn, row]
-      case Direction.South:
-        return [mirrorRow, mirrorColumn]
-      case Direction.West:
-        return [column, mirrorRow]
-    }
+    return getRotatedCoordsFull(row, column, rotation, boardWidth, unRotate)
   }, [rotation, boardWidth])
 
   const makeColumn = (row: number) => (column: number) => {

@@ -116,6 +116,18 @@
   }
 }
 
+.results-missed-words-board-and-board-options {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  padding-inline: 1rem;
+}
+
+.results-missed-words-board-options {
+  width: max-content;
+  margin-inline-start: auto;
+}
 
 .results-missed-words-board-holder {
   height: 25vh;

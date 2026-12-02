@@ -1,7 +1,8 @@
 import * as R from 'ramda'
 import type { Function as F } from 'ts-toolbelt'
 
-import type { Board, Letter, Coordinates } from './types'
+import type { Board, Letter, Coordinates, DirectionT } from './types'
+import { Direction, Directions } from './types'
 import { b64ToUtf8 } from '../../util/base-64'
 
 const splitLineAlongRows = (line: string[]) => {
@@ -166,3 +167,19 @@ export const getB64DelimitedURLBoard = ({ board, delimiter }: { board: string, d
   return decoded.split(delimiter)
 }
 
+export const getRotatedCoords = (row: number, column: number, rotation: DirectionT, boardWidth: number, unRotate: boolean = false): [number, number] => {
+  const reflect = Directions[(Directions.indexOf(rotation) + 2) % Directions.length]
+  const directionsToReflect: DirectionT[] = [Direction.East, Direction.West]
+  const realRotation = unRotate && directionsToReflect.includes(rotation) ? reflect : rotation
+  const [mirrorRow, mirrorColumn] = [boardWidth - 1 - row, boardWidth - 1 - column]
+  switch (realRotation) {
+    case Direction.North:
+      return [row, column]
+    case Direction.East:
+      return [mirrorColumn, row]
+    case Direction.South:
+      return [mirrorRow, mirrorColumn]
+    case Direction.West:
+      return [column, mirrorRow]
+  }
+}
