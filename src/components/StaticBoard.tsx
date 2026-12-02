@@ -34,7 +34,7 @@ const StaticBoard = (props: StaticBoardParams): JSX.Element => {
   const getRotatedCoords = useCallback((row: number, column: number): ReturnType<typeof getRotatedCoordsFull> => {
     return getRotatedCoordsFull(row, column, rotation, board.width)
   }, [board.width, rotation])
-  
+
   return <div className={`static-board font-size-${fontSize}`}>{
     R.times((rowIndex) => <div className='static-board-row' key={`static-row-${rowIndex}`}>
     {R.times((columnIndex) => {

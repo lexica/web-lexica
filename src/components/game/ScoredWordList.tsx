@@ -18,7 +18,7 @@ type ScoredWordProps = {
   word: string,
   handleHighlight?: (word: string, index: number) => void,
   index: number,
-  isHighlighted: boolean, 
+  isHighlighted: boolean,
   score: number,
   enableDefinitions: boolean,
   handleDefinitionRequest: (word: string) => void,
