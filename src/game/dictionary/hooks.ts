@@ -32,7 +32,7 @@ const resolveHints = (line: string[], wordsOnBoard: string[]) => {
       board: getBoard(line),
       wordsOnBoard,
     }
-    return promisifyWorker<ToWorkerMessage, HintContext['hints']>(worker!, { requestType: WorkerRequest.ResolveBoardHints, info })
+    return promisifyWorker<ToWorkerMessage, Omit<HintContext, 'loading'>>(worker!, { requestType: WorkerRequest.ResolveBoardHints, info })
   }
   return Promise.resolve(getHintsForBoard(getBoard(line), wordsOnBoard))
 }
