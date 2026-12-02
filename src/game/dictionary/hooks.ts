@@ -10,6 +10,7 @@ import { logger } from '../../util/logger'
 import { promisifyWorker } from '../../util/web-worker'
 
 import Worker from './dictionary.worker.ts?worker'
+import type { Coordinates } from '../board'
 
 const worker = window.Worker ? new Worker() : undefined
 
@@ -31,7 +32,7 @@ const resolveHints = (line: string[], wordsOnBoard: string[]) => {
       board: getBoard(line),
       wordsOnBoard,
     }
-    return promisifyWorker<ToWorkerMessage, HintContext['hints']>(worker!, { requestType: WorkerRequest.ResolveBoardHints, info })
+    return promisifyWorker<ToWorkerMessage, Omit<HintContext, 'loading'>>(worker!, { requestType: WorkerRequest.ResolveBoardHints, info })
   }
   return Promise.resolve(getHintsForBoard(getBoard(line), wordsOnBoard))
 }
@@ -43,8 +44,9 @@ export type DictionaryState = {
 }
 
 export type HintState = {
-  hints: { [word: string]: string[] }
-  loading: boolean
+  hints: { [word: string]: string[] },
+  examples: { [word: string]: Coordinates[] },
+  loading: boolean,
 }
 
 export const useCustomDictionaryWithBoard = (dictionary: string[], board: string[], minimumWordLength: number) => {
@@ -95,13 +97,13 @@ export const useBoardDictionary = (languageState: LanguageState, board: string[]
 
 export const useBoardHints = (wordsOnBoard: string[], board: string[]) => {
   const [loading, setLoading] = useState(true)
-  const [hints, setHints] = useState<HintState['hints']>({})
+  const [hintsState, setHintsState] = useState<Omit<HintState, 'loading'>>({ hints: {}, examples: {}})
 
   useEffect(() => {
     logger.debug('running dictionary useEffect')
     setLoading(true)
     resolveHints(board, wordsOnBoard).then(resolvedHints => {
-      setHints(resolvedHints)
+      setHintsState(resolvedHints)
       setLoading(false)
     })
 
@@ -110,7 +112,7 @@ export const useBoardHints = (wordsOnBoard: string[], board: string[]) => {
     wordsOnBoard
   ])
 
-  return useMemo(() => ({ hints, loading }), [hints, loading])
+  return useMemo<HintState>(() => ({ loading, ...hintsState }), [hintsState, loading])
 }
 
 
@@ -118,5 +120,5 @@ export type DictionaryContext = DictionaryState
 export type HintContext = HintState
 
 export const Dictionary = createContext<DictionaryContext>({ boardDictionary: [], loading: true })
-export const Hints = createContext<HintContext>({ hints: {}, loading: true })
+export const Hints = createContext<HintContext>({ hints: {}, loading: true, examples: {} })
 

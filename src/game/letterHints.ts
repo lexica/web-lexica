@@ -12,8 +12,8 @@ export const useLetterHints = (scoreContext: ScoreContext, hintsContext: HintSta
   const [letterHints, setLetterHints] = useState<LetterHintsContext>({})
 
   useEffect(() => {
-    logger.debug('Running useLetterHints use effect...')
     const { hints } = hintsContext
+    logger.debug('Running useLetterHints use effect...', hints)
     const { foundWords } = scoreContext
     const computedLetterHints = getLetterHints(R.omit(foundWords, hints), getBoard(board))
     logger.debug('Computed new letter hints', computedLetterHints)

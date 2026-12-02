@@ -88,6 +88,7 @@ export type TranslationsKeys = {
   'lexicaGameScreens.inGame.rotateBoard': string,
   'lexicaGameScreens.results.foundWords': string,
   'lexicaGameScreens.results.missedWords': string,
+  'lexicaGameScreens.results.viewWord': string,
   'lexicleGameScreens.results.shareScore': string,
   'lexicleGameScreens.results.shareGame': string,
   'lexicleGameScreens.results.shareGameTextWordOfTheDay': {

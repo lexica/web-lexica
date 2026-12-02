@@ -3,6 +3,7 @@ import * as R from 'ramda'
 
 /** @type {TransformerFn} */
 const countTransformer = str => str.replace(/%(\d\$)?d/, '{{count}}')
+const stripUnderlineTags = str => str.replace(/<\/?u>/g, '')
 
 class Reference { constructor(ref) { this.ref = ref } toString() { return `$t(${this.ref})` } }
 
@@ -153,6 +154,11 @@ export const translationsFromWebToAndroid = {
       missedWords: {
         tag: 'string',
         name: 'missed_words'
+      },
+      viewWord: {
+        tag: 'string',
+        name: 'view_word',
+        transformerFn: stripUnderlineTags,
       }
     }
   },
@@ -323,4 +329,3 @@ export const translationsFromAndroidToWeb = flipMap(translationsFromWebToAndroid
 
 /** @type {AndroidToWebMap} */
 export const languageTitlesFromAndroidToWeb = flipMap(languageTitlesFromWebToAndroid)
-

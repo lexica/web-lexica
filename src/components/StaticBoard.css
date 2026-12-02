@@ -12,6 +12,18 @@
   flex-direction: row;
 }
 
+.static-board.font-size-subscript .static-board-letter {
+  font-size: var(--font-size-subscript)
+}
+
+.static-board.font-size-normal .static-board-letter {
+  font-size: var(--font-size)
+}
+
+.static-board.font-size-title .static-board-letter {
+  font-size: var(--font-size-title)
+}
+
 .static-board-letter {
   box-sizing: border-box;
   width: 100%;
@@ -19,7 +31,6 @@
   display: flex;
   border-top: 1px solid var(--color-content-low-contrast-dark);
   border-left: 1px solid var(--color-content-low-contrast-dark);
-  font-size: var(--font-size-title);
   align-items: center;
   justify-content: center;
   user-select: none;
@@ -31,4 +42,9 @@
 
 .static-board-row:last-child>.static-board-letter {
   border-bottom: 1px solid var(--color-content-low-contrast-dark)
+}
+
+.static-board-letter.highlighted {
+  background-color: var(--color-accent);
+  color: var(--color-background-dark);
 }

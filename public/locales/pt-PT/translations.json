@@ -57,7 +57,8 @@
     },
     "results": {
       "missedWords": "Palavras a encontrar",
-      "foundWords": "$t(general.foundWords)"
+      "foundWords": "$t(general.foundWords)",
+      "viewWord": "Mostrar"
     }
   },
   "scoreDetails": {

@@ -42,7 +42,8 @@
     },
     "results": {
       "missedWords": "सुटलेले शब्द",
-      "foundWords": "$t(general.foundWords)"
+      "foundWords": "$t(general.foundWords)",
+      "viewWord": "बघा"
     }
   },
   "scoreDetails": {

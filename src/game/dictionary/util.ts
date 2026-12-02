@@ -65,13 +65,24 @@ const combineValuesByKeys = <T extends { [key: string]: any[] }>(...objects: T[]
     return { ...acc, [k]: values }
   }, {} as T)
 }
+const stringifyCoordinates = (coordinates: Coordinates[]) => coordinates.map(stringifyCoordinate)
 
-const visitNeighborsForHintsCallback = (validWords: string[], lettersSoFar: string, board: Board, pathSoFar: string[] = []) =>
-  (square: Board[number][number], coords: Coordinates): { [words: string]: string[] } => {
+const visitNeighborsForHintsCallback = (validWords: string[], lettersSoFar: string, board: Board, pathSoFar: Coordinates[] = [], examplesSoFar: { [word: string]: Coordinates[] } = {}) =>
+  (square: Board[number][number], coords: Coordinates): { hints: { [words: string]: string[] }, examples: { [words: string]: Coordinates[] } } => {
     const letterChain = `${lettersSoFar}${square.letter}`
     const letterChainIsWord = validWords.includes(letterChain)
+    const currentPath = [...pathSoFar, coords]
 
-    const toReturn = letterChainIsWord ? { [letterChain] : [...pathSoFar, stringifyCoordinate(coords)]} : {} as { [word: string]: string[] }
+    const getToReturn = () => {
+      if (letterChainIsWord && examplesSoFar[letterChain] === undefined) {
+        return { hints: { [letterChain]: stringifyCoordinates(currentPath) }, examples: { [letterChain]: currentPath } }
+      }
+      else if (letterChainIsWord) {
+        return { hints: { [letterChain]: stringifyCoordinates(currentPath) }, examples: {} }
+      }
+      return { hints: {}, examples:  {} }
+    }
+    const toReturn = getToReturn()
 
     const partialLetterChainMatches = validWords.filter(w => w.indexOf(letterChain) === 0)
     if (partialLetterChainMatches.length) {
@@ -79,10 +90,13 @@ const visitNeighborsForHintsCallback = (validWords: string[], lettersSoFar: stri
       const newBoard = deepCopyBoard(board)
       newBoard[row][column].visited = true
 
-      const callback = visitNeighborsForHintsCallback(partialLetterChainMatches, letterChain, newBoard, [...pathSoFar, stringifyCoordinate(coords)])
+      const callback = visitNeighborsForHintsCallback(partialLetterChainMatches, letterChain, newBoard, [...pathSoFar, coords], { ...toReturn.examples, ...examplesSoFar })
 
       const visitResults = visitNeighbors({ callback, onlyUnvisitedNeighbors: true }, newBoard, coords)
-      return combineValuesByKeys(toReturn, ...visitResults)
+      return {
+        hints: combineValuesByKeys(toReturn.hints, ...visitResults.map(({ hints }) => hints)),
+        examples: [toReturn.examples, ...visitResults.map(({ examples }) => examples)].reduce((acc, eg) => ({ ...acc, ...eg }), examplesSoFar)
+      }
     }
 
     return toReturn
@@ -90,23 +104,27 @@ const visitNeighborsForHintsCallback = (validWords: string[], lettersSoFar: stri
 
 /** To save time, should only be called with words already found on board */
 export const getHintsForBoard = (board: Board, wordsOnBoard: string[]) => {
-  const hints = boardReduce(board, (acc, square, coordinates) => {
+  const hintsAndExamples = boardReduce(board, (acc, square, coordinates): { hints: { [word: string]: string[] }, examples: { [word: string]: Coordinates[] } } => {
+    const { hints, examples } = acc
     const { row, column } = coordinates
 
-    const accSoFar = wordsOnBoard.includes(square.letter)
-      ? combineValuesByKeys(acc, { [square.letter]: [stringifyCoordinate(coordinates)] })
-      : acc
+    const toReturnSoFar = wordsOnBoard.includes(square.letter)
+      ? { hints: combineValuesByKeys(hints, { [square.letter]: [stringifyCoordinate(coordinates)] }), examples: { ...examples, [square.letter]: [coordinates] } }
+      : { hints, examples }
 
     const newBoard = deepCopyBoard(board)
     newBoard[row][column].visited = true
 
-    const callback = visitNeighborsForHintsCallback(wordsOnBoard, square.letter, newBoard, [stringifyCoordinate(coordinates)])
+    const callback = visitNeighborsForHintsCallback(wordsOnBoard.filter(w => w.length && w[0] === square.letter), square.letter, newBoard, [coordinates], toReturnSoFar.examples)
 
-    return combineValuesByKeys(accSoFar, ...visitNeighbors({ callback, onlyUnvisitedNeighbors: true }, newBoard, coordinates))
+    const neighborResults = visitNeighbors({ callback, onlyUnvisitedNeighbors: true }, newBoard, coordinates)
+    return {
+      hints: combineValuesByKeys(toReturnSoFar.hints, ...neighborResults.map(({ hints }) => hints)),
+      examples: neighborResults.reduce((acc, { examples }) => ({ ...acc, ...examples }), toReturnSoFar.examples),
+    }
+  }, { hints: {}, examples: {} } as { hints: {[word: string]: string[]}, examples: { [word: string]: Coordinates[] } })
 
-  }, {} as {[word: string]: string[]})
-
-  return hints
+  return hintsAndExamples
 }
 
 const stringifyCoordinate = (coord: Coordinates): string => `${coord.row}-${coord.column}`

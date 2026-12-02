@@ -1,29 +1,44 @@
 import * as R from 'ramda'
-import type { Board, Coordinates, Letter, Row } from '../game/board/types'
+import type { Board, Coordinates, Row } from '../game/board/types'
 
 import './StaticBoard.css'
+import { makeClasses } from '../util/classes'
 
-const StaticLetter = ({ row, column, letter }: Coordinates & { letter: string }) => <div
-  className={`static-board-letter static-board-letter-${row}-${column}`}
->
-  {letter.toLocaleUpperCase()}
-</div>
+const StaticLetter = ({ row, column, letter, highlighted = false }: Coordinates & { letter: string, highlighted?: boolean }) => {
+  const classes = makeClasses({ name: 'highlighted', condition: highlighted ?? false }, `static-board-letter static-board-letter-${row}-${column}`)
+  return (<div
+    className={classes}
+  >
+    {letter.toLocaleUpperCase()}
+  </div>)
+}
 
-const makeLetter = ({ row, column }: Coordinates, { letter }: Letter) => <StaticLetter
-  {...{ row, column, letter}}
-  key={`static-letter-${row}-${column}`}
-/>
-
-const StaticRow = ({ index, width, ...columns  }: Row & { width: number }): JSX.Element => {
+const StaticRow = ({ index, width, enableHighlights, ...columns  }: Row & { width: number, enableHighlights: boolean }): JSX.Element => {
   return <div className='static-board-row'>{
-    R.times(column => makeLetter({ row: index, column }, columns[column]), width)
+    R.times((columnIdx) => {
+      const { letter, visited } = columns[columnIdx]
+      const highlighted = enableHighlights && visited
+      return (<StaticLetter row={index} column={columnIdx} letter={letter} highlighted={highlighted} key={`static-letter-${index}-${columnIdx}`} />)
+    }, width)
   }</div>
 }
 
-const makeRow = (row: Row, width: number) => <StaticRow {...row} width={width} key={`static-row-${row.index}`}/>
+export type StaticBoardParams = {
+  board: Board,
+  enableHighlights?: boolean,
+  /** @default {'title'} */
+  fontSize?: 'normal' | 'title' | 'subscript'
+}
 
-const StaticBoard = ({ board }: { board: Board }): JSX.Element => {
-  return <div className="static-board">{R.times((row) => makeRow(board[row], board.width), board.width)}</div>
+const StaticBoard = (props: StaticBoardParams): JSX.Element => {
+  const {
+    board,
+    enableHighlights = false,
+    fontSize = 'title'
+  } = props
+  return <div className={`static-board font-size-${fontSize}`}>{R.times((rowIndex) => {
+    return (<StaticRow {...board[rowIndex]} width={board.width} key={`static-row-${rowIndex}`} enableHighlights={enableHighlights} />)
+  }, board.width)}</div>
 }
 
 export default StaticBoard

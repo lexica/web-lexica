@@ -3,7 +3,7 @@ import { useContext, useEffect, useMemo } from 'react'
 
 import { LetterScores } from '../game'
 import { BoardContext, BoardRefresh, useBoardFromUrl, useGeneratedBoard } from '../game/board'
-import { Dictionary, type DictionaryState, useBoardDictionary, useBoardHints } from '../game/dictionary'
+import { Dictionary, type DictionaryState, Hints, useBoardDictionary, useBoardHints } from '../game/dictionary'
 import { Guess, GuessDispatch, useGuesses } from '../game/guess'
 import { Language, type LanguageState, useLanguage, useLanguageFromLocalStorage } from '../game/language'
 import { Rules, useRulesFromQueryString, useRulesFromStorage } from '../game/rules'
@@ -39,11 +39,13 @@ const CommonNewAndShareGameProviders = ({ children }: WithChildren) => {
     <GuessDispatch.Provider value={dispatchGuess}>
       <Dictionary.Provider value={dictionary}>
         <LetterHints.Provider value={letterHints}>
-          <Score.Provider value={score}>
-            <Timer.Provider value={timer}>
-              {children}
-            </Timer.Provider>
-          </Score.Provider>
+          <Hints.Provider value={hints}>
+            <Score.Provider value={score}>
+              <Timer.Provider value={timer}>
+                {children}
+              </Timer.Provider>
+            </Score.Provider>
+          </Hints.Provider>
         </LetterHints.Provider>
       </Dictionary.Provider>
     </GuessDispatch.Provider>
@@ -136,6 +138,7 @@ export const ResumedGameProviders = ({ gamePath, children }: WithChildren<{ game
             <Guess.Provider value={guess}>
               <GuessDispatch.Provider value={dispatchGuess}>
                 <LetterHints.Provider value={letterHints}>
+                  <Hints.Provider value={hints}>
                   <Dictionary.Provider value={boardDictionary}>
                     <Score.Provider value={score}>
                       <Timer.Provider value={timer}>
@@ -143,6 +146,7 @@ export const ResumedGameProviders = ({ gamePath, children }: WithChildren<{ game
                       </Timer.Provider>
                     </Score.Provider>
                   </Dictionary.Provider>
+                  </Hints.Provider>
                 </LetterHints.Provider>
               </GuessDispatch.Provider>
             </Guess.Provider>
