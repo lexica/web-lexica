@@ -121,7 +121,8 @@
         },
         "results": {
             "missedWords": "Bulunamayan Sözcükler",
-            "foundWords": "$t(general.foundWords)"
+            "foundWords": "$t(general.foundWords)",
+            "viewWord": "Görüntüle"
         }
     },
     "scoreDetails": {
