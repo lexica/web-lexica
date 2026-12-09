@@ -29,7 +29,8 @@
             },
             "timeAttack": {
                 "hint": "Dodaje ($t(scoreDetails.wordLength) x {{multiplier}}) sekund po znalezieniu wyrazu",
-                "off": "Wyłącz"
+                "off": "Wyłącz",
+                "title": "Na czas"
             },
             "saveGameMode": "Zapisz tryb gry",
             "title": "Nowy tryb gry",
@@ -54,7 +55,15 @@
             "title": "Wielu graczy",
             "startGame": "Rozpocznij grę",
             "joinGameHint": "Kiedy wszyscy gracze są gotowi, dołącz do gry.",
-            "joinGame": "Dołącz do gry"
+            "joinGame": "Dołącz do gry",
+            "gameTitle": "Web Lexica – gra wieloosobowa",
+            "newGameTitle": "Web Lexica – nowa gra wieloosobowa",
+            "refreshBoard": "Odśwież planszę",
+            "wordCount_one": "{{count}} słowo",
+            "wordCount_other": "{{count}} słowa",
+            "openInAppPrompt": "Otwórz w aplikacji",
+            "alwaysOpenInAppPrompt": "Zawsze otwieraj w aplikacji",
+            "alwaysOpenInAppConfirmation": "Udostępnione gry będą teraz zawsze otwierane w aplikacji. Możesz to zmienić w preferencjach."
         },
         "languages": {
             "title": "$t(general.language)"
@@ -62,16 +71,54 @@
         "gameModes": {
             "addGameMode": "Dodaj tryb gry",
             "title": "Tryby gry"
+        },
+        "savedGames": {
+            "title": "Zapisane gry",
+            "gameModeName": "Tryb gry",
+            "gameModeDetails": "Szczegóły trybu gry",
+            "remainingTime": "Pozostały czas",
+            "resume": "Wznów",
+            "delete": "Usuń",
+            "clearAll": "Usuń wszystkie"
+        },
+        "lexicle": {
+            "title": "Lexicle",
+            "headlineTitle": "LEXICLE",
+            "wordOfTheDay": "Słowo dnia",
+            "random": "Losowe",
+            "useWordleWordList": "Użyj listy słów z Wordle"
+        },
+        "wordOfTheDay": {
+            "title": "Słowo dnia"
+        },
+        "random": {
+            "title": "Losowe"
+        },
+        "singleplayer": {
+            "title": "Jeden gracz"
+        },
+        "androidIntegration": {
+            "title": "Ustawienia aplikacji na Androida",
+            "autoDetectAndroidPrompt": "Pokaż opcję „Otwórz w aplikacji”, jeśli wykryto Androida",
+            "autoDetectAndroidHint": "Ustawienie domyślne. Jeśli Twoje urządzenie nie jest poprawnie rozpoznawane, wybierz jedną z pozostałych opcji.",
+            "autoRedirectPrompt": "Zawsze otwieraj udostępnione gry w aplikacji",
+            "autoRedirectHint": "Po otwarciu udostępnionej gry strona spróbuje otworzyć aplikację Lexica na Androida.",
+            "forceShowAndroidSettingsPrompt": "Pokaż przycisk „Otwórz w aplikacji”",
+            "forceShowAndroidSettingsHint": "Pokazuj pytanie o otwarcie udostępnionej gry w aplikacji Lexica na Androida.",
+            "forceHideAndroidSettingsPrompt": "Ukryj przycisk „Otwórz w aplikacji”",
+            "forceHideAndroidSettingsHint": "Ukryj pytanie o otwarcie udostępnionej gry w aplikacji Lexica na Androida."
         }
     },
     "lexicaGameScreens": {
         "inGame": {
             "foundWords": "$t(general.foundWords)",
-            "rotateBoard": "Obróć planszę"
+            "rotateBoard": "Obróć planszę",
+            "guesses": "Próby"
         },
         "results": {
             "missedWords": "Brakujące słowa",
-            "foundWords": "$t(general.foundWords)"
+            "foundWords": "$t(general.foundWords)",
+            "viewWord": "Pokaż"
         }
     },
     "scoreDetails": {
@@ -80,7 +127,7 @@
         "score": "Wynik",
         "displayPercentage": "{{found}}/{{total}} ({{percentage}}%)",
         "wordLength": "Długość słowa",
-        "letterPoints": "Punty Liter"
+        "letterPoints": "Punkty za litery"
     },
     "general": {
         "lexica": "Lexica",
@@ -88,6 +135,26 @@
         "preferences": "Preferencje",
         "lexicon": "Leksykon",
         "multiplayer": "Wielu graczy",
-        "back": "Wstecz"
+        "back": "Wstecz",
+        "language": "Język",
+        "loading": "Wczytywanie",
+        "error": "Błąd",
+        "paused": "Pauza"
+    },
+    "gameModeDetails": {
+        "time_one": "{{count}} min",
+        "time_other": "{{count}} min"
+    },
+    "lexicleGameScreens": {
+        "results": {
+            "shareScore": "Udostępnij wynik",
+            "shareGame": "Udostępnij grę",
+            "shareGameTextWordOfTheDay": "Lexicle – słowo dnia {{date}} {{numericScore}}\n\n{{visualScore}}\n\nSpróbuj pobić mój wynik: {{url}}",
+            "shareScoreTextWordOfTheDay": "Lexicle – słowo dnia {{date}} {{numericScore}}\n\n{{visualScore}}",
+            "shareScoreText": "Lexicle {{numericScore}}\n\n{{visualScore}}",
+            "shareGameText": "Lexicle {{numericScore}}\n\n{{visualScore}}\n\nSpróbuj pobić mój wynik: {{url}}",
+            "shareScoreConfirmationText": "Wynik skopiowany do schowka!",
+            "shareGameConfirmationText": "Link do gry skopiowany do schowka!"
+        }
     }
 }
